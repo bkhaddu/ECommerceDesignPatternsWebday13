@@ -1,0 +1,81 @@
+﻿@page
+@model IndexModel
+
+<div class="main-wrapper">
+    <div class="form-card">
+        <div class="header">
+            <h1>🛒 E-Commerce Order System</h1>
+            <p>Factory • Builder • Strategy • Decorator • Observer</p>
+        </div>
+
+        <form method="post">
+            <div class="grid">
+                <div>
+                    <label>Product Type</label>
+                    <select asp-for="ProductType" required>
+                        <option value="electronics">Electronics</option>
+                        <option value="clothing">Clothing</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Product Name</label>
+                    <input asp-for="ProductName" placeholder="Example: Laptop" required />
+                </div>
+
+                <div>
+                    <label>Price</label>
+                    <input asp-for="Price" type="number" placeholder="Example: 50000" required />
+                </div>
+
+                <div>
+                    <label>Quantity</label>
+                    <input asp-for="Quantity" type="number" placeholder="Example: 1" required />
+                </div>
+
+                <div>
+                    <label>Discount</label>
+                    <select asp-for="DiscountType">
+                        <option value="none">No Discount</option>
+                        <option value="seasonal">Seasonal Discount ₹100</option>
+                        <option value="both">Seasonal + Coupon 10%</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Payment Method</label>
+                    <select asp-for="PaymentMethod">
+                        <option value="credit">Credit Card</option>
+                        <option value="upi">UPI</option>
+                        <option value="wallet">Wallet</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit">Place Order 🚀</button>
+        </form>
+
+        @if (Model.OrderPlaced)
+        {
+            <div class="result-card">
+                <h2>✅ Order Placed Successfully</h2>
+
+                <div class="summary">
+                    <p><b>Product:</b> @Model.ProductDetails</p>
+                    <p><b>Total Amount:</b> ₹@Model.TotalAmount</p>
+                    <p><b>Payment:</b> @Model.PaymentMessage</p>
+                </div>
+
+                <h3>Final Amount: ₹@Model.FinalAmount</h3>
+
+                <div class="notifications">
+                    <h4>Notifications</h4>
+                    @foreach (var note in Model.Notifications)
+                    {
+                        <p>🔔 @note</p>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</div>
